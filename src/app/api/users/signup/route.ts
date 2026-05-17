@@ -2,7 +2,7 @@ import {connect} from "@/databaseConfig/dbConfig";
 import User from "@/models/userModel";
 import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
-//import { sendEmail } from "@/helpers/mailer";
+import { sendEmail } from "@/helpers/mailer";
 
 
 connect()
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest){
 
         //send verification email
 
-        // await sendEmail({email, emailType: "VERIFY", userId: savedUser._id})
+         await sendEmail({email, emailType: "VERIFY", userId: savedUser._id})
 
         return NextResponse.json({
             message: "User created successfully",
@@ -47,8 +47,13 @@ export async function POST(request: NextRequest){
         
 
 
-    } catch (error: unknown) {
-        return NextResponse.json({error: (error as { message: string }).message}, {status: 500})
+    } catch (error) {
 
-    }
+    console.log("FULL ERROR:", error);
+
+    return NextResponse.json(
+      { error: "Something went wrong" },
+      { status: 500 }
+    );
+}
 }
